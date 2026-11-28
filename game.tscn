@@ -382,6 +382,8 @@ horizontal_alignment = 1
 path_desired_distance = 4.0
 target_desired_distance = 4.0
 
+[node name="Sight" type="RayCast2D" parent="Farmer" unique_id=250646309]
+
 [node name="Waypoints" type="Node2D" parent="." unique_id=1368546493]
 
 [node name="Marker2D" type="Marker2D" parent="Waypoints" unique_id=104605247]

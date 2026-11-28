@@ -8,10 +8,14 @@ var see_distance = 90
 @onready var bird= get_parent().get_node("player")
 @onready var alert = $Alert
 @onready var agent = $NavigationAgent2D
+@onready var sight = $Sight
 var chasing = false
 var alarm_spot = Vector2.ZERO
 var alarm_time = 0.0
 var hunting = false
+var guard_time = 0.0
+var fooled_time = 0.0
+var caught = false
 
 
 
@@ -19,21 +23,46 @@ func _ready():
 	add_to_group("farmer")
 	for flag in get_parent().get_node("Waypoints").get_children():
 		points.append(flag.global_position)
+	sight.add_exception(bird)
 		
 		
 func _physics_process(delta):
+	if fooled_time > 0:
+		fooled_time -=delta
 	var anger = GameState.outrage
 	var walk = speed +anger * 0.5
 	var run = chase_speed +anger * 0.7
 	var eyes = see_distance +anger *2
 	var distance = global_position.distance_to(bird.global_position)
-	if distance < eyes and not GameState.bird_home:
+	if distance < eyes and not GameState.bird_home and (chasing or can_see_bird()) and fooled_time <= 0:
 		if not chasing:
 			chasing = true
 			spotted()
-		walk_to(bird.global_position, run)
-	elif hunting and not GameState.bird_home:
+		if distance < 40:
+			velocity = global_position.direction_to(bird.global_position) * run
+		else:
 			walk_to(bird.global_position, run)
+	elif hunting and not GameState.bird_home and fooled_time <= 0:
+		if distance < 40 and can_see_bird():
+			velocity = global_position.direction_to(bird.global_position) * run
+		else:
+			walk_to(bird.global_position, run)
+	elif guard_time > 0:
+		guard_time-=delta
+		var nest_spot = get_parent().get_node("Nest").global_position
+		var to_bird = global_position.distance_to(bird.global_position)
+		if to_bird <35:
+			velocity = bird.global_position.direction_to(global_position) *walk
+		elif to_bird >50:
+			walk_to(nest_spot, walk)
+		else:
+			velocity = Vector2.ZERO
+		if guard_time <= 0:
+			get_tree().get_first_node_in_group("toast").show_message("Hmn. I have real work to do")
+			target = nearest_flag()
+			chasing = false
+	
+	
 	elif alarm_time > 0:
 		chasing = false
 		alarm_time -= delta
@@ -48,6 +77,8 @@ func _physics_process(delta):
 		if global_position.distance_to(goal)< 5:
 			target = (target+1)  % points.size()
 	move_and_slide()
+	if not GameState.bird_home and $CatchArea.overlaps_body(bird):
+		_on_catch_area_body_entered(bird)
 	if velocity.x < -5:
 		$FarmerSprite.flip_h = true
 	elif velocity.x > 5:
@@ -58,6 +89,9 @@ func _on_catch_area_body_entered(body: Node2D) -> void:
 		return
 	if GameState.bird_home:
 		return
+	if caught:
+		return
+	caught = true
 	GameState.warnings +=1
 	if GameState.warnings >= GameState.max_warnings:
 		get_tree().get_first_node_in_group("health_bar").game_over("Banned. Rules are rules.")
@@ -103,3 +137,20 @@ func nearest_flag():
 	for i in points.size():
 		if global_position.distance_to(points[i]) < global_position.distance_to(points[best]):
 			best = i
+	return best
+func can_see_bird():
+	sight.target_position = sight.to_local(bird.global_position)
+	sight.force_raycast_update()
+	return not sight.is_colliding()
+	
+func start_guard():
+	guard_time = 7.0
+	get_tree().get_first_node_in_group("toast").show_message("I will wait. I 've got ALL day. " )
+	
+func fooled(spot):
+	fooled_time = 5.0
+	alarm_spot = spot
+	alarm_time = 5.0
+	guard_time = 0
+	chasing = false
+	spotted()

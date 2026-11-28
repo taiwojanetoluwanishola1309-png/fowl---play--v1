@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://c6qvo1eqqbab0" path="res://UI design document/basket_icon.png" id="8_glex8"]
 [ext_resource type="Script" uid="uid://blffmc7k6ht70" path="res://stash_bar.gd" id="9_dcp1o"]
 [ext_resource type="Texture2D" uid="uid://cd3jikr4sypqo" path="res://star_silver.png" id="10_4vcm2"]
+[ext_resource type="Script" uid="uid://dfkxweyn4586s" path="res://gadget_row.gd" id="15_q87e1"]
+[ext_resource type="Texture2D" uid="uid://dky00xl2avotj" path="res://blower_icon.png" id="15_w6do1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ryrav"]
 atlas = ExtResource("5_tickc")
@@ -352,5 +354,42 @@ mouse_filter = 2
 color = Color(1, 0, 0, 1)
 script = ExtResource("7_qapw1")
 
+[node name="GadgetRow" type="HBoxContainer" parent="Root" unique_id=74517788]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("15_q87e1")
+
+[node name="DecoyButton" type="Button" parent="Root/GadgetRow" unique_id=1785680823]
+custom_minimum_size = Vector2(56, 64)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/icon_normal_color = Color(0.7490196, 0.54901963, 0.3019608, 1)
+text = "z"
+icon = ExtResource("2_cs65m")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="BlowerButton" type="Button" parent="Root/GadgetRow" unique_id=1685499543]
+custom_minimum_size = Vector2(56, 64)
+layout_mode = 2
+focus_mode = 0
+text = "x"
+icon = ExtResource("15_w6do1")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
 [connection signal="timeout" from="Root/HUD/StatsColumn/HealthRow/HealthBar/Hunger Timer" to="Root/HUD/StatsColumn/HealthRow/HealthBar" method="_on_hunger_timer_timeout"]
 [connection signal="pressed" from="Root/GameOver/PanelContainer/VBoxContainer/RestartButton" to="Root/HUD/StatsColumn/HealthRow/HealthBar" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="Root/GadgetRow/DecoyButton" to="Root/GadgetRow" method="_on_decoy_button_pressed"]
+[connection signal="pressed" from="Root/GadgetRow/BlowerButton" to="Root/GadgetRow" method="_on_blower_button_pressed"]
