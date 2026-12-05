@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://6wpukhfj64d3" path="res://bird_bluetit_v2.png" id="2_i3pqv"]
 [ext_resource type="Script" uid="uid://bg4ubq4mx6kg5" path="res://bird_angry.gd" id="2_onrkg"]
+[ext_resource type="AudioStream" uid="uid://dm8rf57eipw5e" path="res://Scene/audio/eat.wav" id="3_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://dhg25piuhshag" path="res://Scene/audio/fence.wav" id="4_hqtel"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o1niu"]
 size = Vector2(25, 30)
@@ -27,3 +29,9 @@ limit_smoothed = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=266007570]
 position = Vector2(2.500001, 5)
 shape = SubResource("RectangleShape2D_o1niu")
+
+[node name="FenceSound" type="AudioStreamPlayer" parent="." unique_id=313409578]
+stream = ExtResource("4_hqtel")
+
+[node name="EatSound" type="AudioStreamPlayer" parent="." unique_id=883238405]
+stream = ExtResource("3_i3pqv")

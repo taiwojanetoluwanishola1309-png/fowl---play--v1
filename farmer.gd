@@ -92,6 +92,7 @@ func _on_catch_area_body_entered(body: Node2D) -> void:
 	if caught:
 		return
 	caught = true
+	$CaughtSound.play()
 	GameState.warnings +=1
 	if GameState.warnings >= GameState.max_warnings:
 		get_tree().get_first_node_in_group("health_bar").game_over("Banned. Rules are rules.")
@@ -99,7 +100,7 @@ func _on_catch_area_body_entered(body: Node2D) -> void:
 	if GameState.warnings ==1 :
 		GameState.message ="First warning! Stealing is WRONG."
 	elif GameState.warnings == 2:
-		GameState.message = "Final warning! I'm being very GENEROUS."
+		GameState.message = "You have to own what you EAT.!"
 	get_tree().paused = true
 	get_tree().get_first_node_in_group("red_flash").flash()
 	await get_tree().create_timer(1.0).timeout
@@ -108,6 +109,7 @@ func _on_catch_area_body_entered(body: Node2D) -> void:
 		
 		
 func spotted():
+	$SpotSound.play()
 	alert.visible = true
 	var tween = create_tween()
 	tween.tween_interval(0.8)
@@ -129,6 +131,7 @@ func walk_to (spot, how_fast):
 		
 		
 func start_hunt():
+	$SirenSound.play()
 	hunting =true
 	spotted()
 	

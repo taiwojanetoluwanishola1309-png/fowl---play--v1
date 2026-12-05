@@ -10,8 +10,12 @@ func _on_body_entered(body: Node2D) -> void:
 	var farmer = get_tree().get_first_node_in_group("farmer")
 	if farmer.chasing or farmer.hunting:
 		farmer.start_guard()
-	if GameState.eaten >= GameState.goal:
-		get_tree().get_first_node_in_group ("health_bar").game_over("You made it home!")
+	if GameState.eaten >= 40:
+		$GreedSound.play()
+		get_tree().get_first_node_in_group ("health_bar").game_over("The most important thing is I got home safely.")
+	elif GameState.eaten >= GameState.goal:
+		$WinSound.play()
+		get_tree().get_first_node_in_group ("health_bar").game_over("Got what I needed the most!")
 		
 
 func _on_body_exited(body: Node2D) -> void:

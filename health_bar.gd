@@ -46,7 +46,7 @@ func shake_icon():
 func _on_hunger_timer_timeout() -> void:
 	change_health(-5)
 	
-func game_over(message = "The bird fainted from hunger!"):
+func game_over(message = "I just waited to be killed by hunger."):
 	$"Hunger Timer".stop()
 	get_tree().get_first_node_in_group("toast").hide()
 	%GameOverLabel.text = message + "\nScore: " + str(GameState.score)

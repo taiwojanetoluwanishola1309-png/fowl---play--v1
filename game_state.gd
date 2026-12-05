@@ -8,8 +8,11 @@ var outrage = 0
 var bird_home = false
 var score = 0
 var blower_used = false
+var card_seen = false
+
 
 
 
 func reset(): 
 	warnings = 0
+	card_seen = false

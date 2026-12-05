@@ -8,11 +8,16 @@
 [ext_resource type="Script" uid="uid://3l0eiirq67yu" path="res://nest.gd" id="3_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://b3qms23ytlvjj" path="res://trees.tscn" id="4_7jktm"]
 [ext_resource type="Texture2D" uid="uid://rwji6a7u6fb2" path="res://player_animations.png" id="5_7jktm"]
+[ext_resource type="AudioStream" uid="uid://eg5hi5qqpn5j" path="res://Scene/audio/win.wav" id="6_rvswv"]
 [ext_resource type="PackedScene" uid="uid://1uy3o47fumyu" path="res://seeds.tscn" id="6_ryrav"]
+[ext_resource type="AudioStream" uid="uid://dd821x3ed1fq" path="res://Scene/audio/greed.wav" id="7_boyg6"]
 [ext_resource type="PackedScene" uid="uid://cylah8wdw08bf" path="res://uiassignment .tscn" id="7_eow3j"]
 [ext_resource type="Script" uid="uid://b8q8ongby048f" path="res://farmer.gd" id="7_j5wjh"]
 [ext_resource type="Texture2D" uid="uid://chu5srue3sni1" path="res://nest.png" id="10_hve3p"]
+[ext_resource type="AudioStream" uid="uid://b8xdaivslvha4" path="res://Scene/audio/spot.wav" id="13_7sc4i"]
 [ext_resource type="NavigationPolygon" uid="uid://c03wxou3lbcc7" path="res://farm_nav.tres" id="13_lc2xo"]
+[ext_resource type="AudioStream" uid="uid://dr2a2ehvqkmgb" path="res://Scene/audio/caught.wav" id="14_80cx4"]
+[ext_resource type="AudioStream" uid="uid://cibfynp7qnrok" path="res://Scene/audio/siren.wav" id="15_80cx4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7jktm"]
 texture = ExtResource("1_fc0e3")
@@ -192,6 +197,14 @@ texture = ExtResource("10_hve3p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Nest" unique_id=1854417238]
 shape = SubResource("CircleShape2D_8el28")
+
+[node name="WinSound" type="AudioStreamPlayer" parent="Nest" unique_id=1860768989]
+process_mode = 3
+stream = ExtResource("6_rvswv")
+
+[node name="GreedSound" type="AudioStreamPlayer" parent="Nest" unique_id=1105512477]
+process_mode = 3
+stream = ExtResource("7_boyg6")
 
 [node name="player" parent="." unique_id=1270623374 instance=ExtResource("2_feb5d")]
 position = Vector2(-150, 110)
@@ -383,6 +396,16 @@ path_desired_distance = 4.0
 target_desired_distance = 4.0
 
 [node name="Sight" type="RayCast2D" parent="Farmer" unique_id=250646309]
+
+[node name="SpotSound" type="AudioStreamPlayer" parent="Farmer" unique_id=642099563]
+stream = ExtResource("13_7sc4i")
+
+[node name="CaughtSound" type="AudioStreamPlayer" parent="Farmer" unique_id=2140269901]
+process_mode = 3
+stream = ExtResource("14_80cx4")
+
+[node name="SirenSound" type="AudioStreamPlayer" parent="Farmer" unique_id=680393954]
+stream = ExtResource("15_80cx4")
 
 [node name="Waypoints" type="Node2D" parent="." unique_id=1368546493]
 

@@ -15,6 +15,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) ->void:
 	if body.name != "player":
 		return
+	body.get_node("EatSound").play()
 	GameState.eaten += 1
 	GameState.outrage += 1
 	GameState.score += points
@@ -23,6 +24,8 @@ func _on_body_entered(body: Node2D) ->void:
 	var toast = get_tree().get_first_node_in_group("toast")
 	if GameState.eaten == GameState.goal:
 		toast.show_message ("Enough! Fly back to your nest ! ")
+	elif GameState.eaten ==40:
+		toast.show_message("We are all becoming the farmer, it seems?!")
 	elif  GameState.eaten > GameState.goal:
 		toast.show_message ("Bonus! +" + str (GameState.eaten - GameState.goal))
 	elif GameState.eaten == GameState.goal - 3:

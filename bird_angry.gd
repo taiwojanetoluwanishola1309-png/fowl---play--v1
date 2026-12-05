@@ -24,6 +24,7 @@ func ring_alarm():
 	if not alarm_ready:
 		return
 	alarm_ready = false
+	$FenceSound.play()
 	GameState.outrage +=2
 	get_tree().get_first_node_in_group("toast").show_message("How dear you touch my fence!")
 	get_tree().get_first_node_in_group("farmer").hear_alarm(global_position)

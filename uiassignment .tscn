@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://cd3jikr4sypqo" path="res://star_silver.png" id="10_4vcm2"]
 [ext_resource type="Script" uid="uid://dfkxweyn4586s" path="res://gadget_row.gd" id="15_q87e1"]
 [ext_resource type="Texture2D" uid="uid://dky00xl2avotj" path="res://blower_icon.png" id="15_w6do1"]
+[ext_resource type="Script" uid="uid://cbbagncigufr1" path="res://mission_card.gd" id="17_74ci5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ryrav"]
 atlas = ExtResource("5_tickc")
@@ -66,6 +67,24 @@ animations = [{
 "name": &"default",
 "speed": 2.0
 }]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kww6q"]
+content_margin_left = 28.0
+content_margin_top = 20.0
+content_margin_right = 28.0
+content_margin_bottom = 20.0
+bg_color = Color(0.11764706, 0.16470589, 0.11764706, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.78431374, 0.6313726, 0.39607844, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.5882353)
+shadow_size = 8
 
 [node name="UI" type="CanvasLayer" unique_id=1994054833]
 
@@ -388,6 +407,93 @@ icon = ExtResource("15_w6do1")
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
+
+[node name="Dim" type="ColorRect" parent="Root" unique_id=1921355290]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="MissionCard" type="PanelContainer" parent="Root" unique_id=445222884]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kww6q")
+script = ExtResource("17_74ci5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/MissionCard" unique_id=1647067311]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/MissionCard/VBoxContainer" unique_id=1604050112]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.98039216, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "FOWL PLAY
+"
+horizontal_alignment = 1
+
+[node name="Story" type="Label" parent="Root/MissionCard/VBoxContainer" unique_id=1549061194]
+layout_mode = 2
+theme_override_constants/line_spacing = 2
+text = "Last spring, the farmer took the birds' seeds
+
+and planted them as his own.
+
+Now he calls YOU the thief."
+horizontal_alignment = 1
+
+[node name="Question" type="Label" parent="Root/MissionCard/VBoxContainer" unique_id=2141757053]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.77254903, 0.25882354, 1)
+theme_override_constants/line_spacing = 2
+text = "
+But who is the real thief?
+"
+horizontal_alignment = 1
+
+[node name="Mission" type="Label" parent="Root/MissionCard/VBoxContainer" unique_id=1158601940]
+layout_mode = 2
+theme_override_constants/line_spacing = 2
+text = "
+Bring 30 vegetables home to your nest,
+
+or follow his rules and starve.
+"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Root/MissionCard/VBoxContainer" unique_id=2042892129]
+layout_mode = 2
+
+[node name="Controls" type="Label" parent="Root/MissionCard/VBoxContainer" unique_id=404130257]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.6901961, 0.65882355, 1)
+theme_override_constants/line_spacing = 2
+theme_override_font_sizes/font_size = 18
+text = "Arrow keys: ←↑↓→: Fly     Z: Decoy     X: Leaf blower
+"
+horizontal_alignment = 1
+
+[node name="StartHint" type="Label" parent="Root/MissionCard/VBoxContainer" unique_id=1928719852]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54901963, 0.8509804, 1, 1)
+theme_override_constants/line_spacing = 2
+text = "Press SPACE to start"
+horizontal_alignment = 1
 
 [connection signal="timeout" from="Root/HUD/StatsColumn/HealthRow/HealthBar/Hunger Timer" to="Root/HUD/StatsColumn/HealthRow/HealthBar" method="_on_hunger_timer_timeout"]
 [connection signal="pressed" from="Root/GameOver/PanelContainer/VBoxContainer/RestartButton" to="Root/HUD/StatsColumn/HealthRow/HealthBar" method="_on_restart_button_pressed"]
