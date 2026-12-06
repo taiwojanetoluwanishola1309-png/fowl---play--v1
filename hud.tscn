@@ -1,0 +1,501 @@
+[gd_scene format=3 uid="uid://cylah8wdw08bf"]
+
+[ext_resource type="Theme" uid="uid://crm1xp42ja55r" path="res://ui_theme.tres" id="1_numba"]
+[ext_resource type="Texture2D" uid="uid://6wpukhfj64d3" path="res://bird_bluetit_v2.png" id="2_cs65m"]
+[ext_resource type="Script" uid="uid://gthcggyy4r6w" path="res://health_bar.gd" id="3_6404c"]
+[ext_resource type="Script" uid="uid://3hro433qc5g1" path="res://warning_row.gd" id="4_6u17b"]
+[ext_resource type="Script" uid="uid://bd1mfjqu2linh" path="res://toast.gd" id="4_prlie"]
+[ext_resource type="Script" uid="uid://bukb26ba8vapa" path="res://outrage_bar.gd" id="5_6v4nf"]
+[ext_resource type="Script" uid="uid://dpvbrdmiyxox3" path="res://pause_menu.gd" id="5_sgvxv"]
+[ext_resource type="Texture2D" uid="uid://rwji6a7u6fb2" path="res://player_animations.png" id="5_tickc"]
+[ext_resource type="Script" uid="uid://diydiplbmjioh" path="res://animated_sprite_2d.gd" id="6_yleec"]
+[ext_resource type="Script" uid="uid://wygvoeubpv0m" path="res://red_flash.gd" id="7_qapw1"]
+[ext_resource type="Script" uid="uid://bohjrhrx4kb22" path="res://score_label.gd" id="8_cs65m"]
+[ext_resource type="Texture2D" uid="uid://c6qvo1eqqbab0" path="res://UI design document/basket_icon.png" id="8_glex8"]
+[ext_resource type="Script" uid="uid://blffmc7k6ht70" path="res://stash_bar.gd" id="9_dcp1o"]
+[ext_resource type="Texture2D" uid="uid://cd3jikr4sypqo" path="res://star_silver.png" id="10_4vcm2"]
+[ext_resource type="Script" uid="uid://dfkxweyn4586s" path="res://gadget_row.gd" id="15_q87e1"]
+[ext_resource type="Texture2D" uid="uid://dky00xl2avotj" path="res://blower_icon.png" id="15_w6do1"]
+[ext_resource type="Script" uid="uid://cbbagncigufr1" path="res://mission_card.gd" id="17_74ci5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryrav"]
+atlas = ExtResource("5_tickc")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eow3j"]
+atlas = ExtResource("5_tickc")
+region = Rect2(672, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5wjh"]
+atlas = ExtResource("5_tickc")
+region = Rect2(624, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vef74"]
+atlas = ExtResource("5_tickc")
+region = Rect2(720, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jktm"]
+atlas = ExtResource("5_tickc")
+region = Rect2(624, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hve3p"]
+atlas = ExtResource("5_tickc")
+region = Rect2(720, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yleec"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ryrav")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eow3j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5wjh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vef74")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jktm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hve3p")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kww6q"]
+content_margin_left = 28.0
+content_margin_top = 20.0
+content_margin_right = 28.0
+content_margin_bottom = 20.0
+bg_color = Color(0.11764706, 0.16470589, 0.11764706, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.78431374, 0.6313726, 0.39607844, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.5882353)
+shadow_size = 8
+
+[node name="UI" type="CanvasLayer" unique_id=1994054833]
+
+[node name="Root" type="Control" parent="." unique_id=1502890294]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_numba")
+
+[node name="HUD" type="MarginContainer" parent="Root" unique_id=805068202]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="PauseButton" type="Button" parent="Root/HUD" unique_id=1736181872]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+focus_mode = 0
+text = "Pause (P)"
+
+[node name="OutrageRow" type="HBoxContainer" parent="Root/HUD" unique_id=2108843073]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="FarmerIcon" type="Control" parent="Root/HUD/OutrageRow" unique_id=1028332832]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Root/HUD/OutrageRow/FarmerIcon" unique_id=724001152]
+position = Vector2(16, 16)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_yleec")
+autoplay = "default"
+script = ExtResource("6_yleec")
+
+[node name="OutrageLabel" type="Label" parent="Root/HUD/OutrageRow" unique_id=205072938]
+layout_mode = 2
+text = "OUTRAGE"
+
+[node name="OutrageBar" type="ProgressBar" parent="Root/HUD/OutrageRow" unique_id=1113358355]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+size_flags_vertical = 4
+show_percentage = false
+script = ExtResource("5_6v4nf")
+
+[node name="StatsColumn" type="VBoxContainer" parent="Root/HUD" unique_id=1805800142]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="HealthRow" type="HBoxContainer" parent="Root/HUD/StatsColumn" unique_id=1350758651]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="HealthIcon" type="TextureRect" parent="Root/HUD/StatsColumn/HealthRow" unique_id=1225738860]
+texture_filter = 1
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("2_cs65m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthBar" type="ProgressBar" parent="Root/HUD/StatsColumn/HealthRow" unique_id=1959097343]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+size_flags_vertical = 4
+value = 100.0
+script = ExtResource("3_6404c")
+
+[node name="Hunger Timer" type="Timer" parent="Root/HUD/StatsColumn/HealthRow/HealthBar" unique_id=79467356]
+wait_time = 3.0
+autostart = true
+
+[node name="WarningRow" type="HBoxContainer" parent="Root/HUD/StatsColumn/HealthRow" unique_id=727243683]
+layout_mode = 2
+script = ExtResource("4_6u17b")
+
+[node name="Life1" type="TextureRect" parent="Root/HUD/StatsColumn/HealthRow/WarningRow" unique_id=74178349]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("2_cs65m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Life2" type="TextureRect" parent="Root/HUD/StatsColumn/HealthRow/WarningRow" unique_id=52157160]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("2_cs65m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Life3" type="TextureRect" parent="Root/HUD/StatsColumn/HealthRow/WarningRow" unique_id=1341915602]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("2_cs65m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StashRow" type="HBoxContainer" parent="Root/HUD/StatsColumn" unique_id=407560406]
+layout_mode = 2
+
+[node name="BasketIcon" type="TextureRect" parent="Root/HUD/StatsColumn/StashRow" unique_id=551487368]
+texture_filter = 1
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("8_glex8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StashBar" type="ProgressBar" parent="Root/HUD/StatsColumn/StashRow" unique_id=325350330]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+size_flags_vertical = 4
+show_percentage = false
+script = ExtResource("9_dcp1o")
+
+[node name="StashText" type="Label" parent="Root/HUD/StatsColumn/StashRow/StashBar" unique_id=1843846302]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0/30
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreBadge" type="PanelContainer" parent="Root/HUD/StatsColumn/StashRow" unique_id=1082117534]
+layout_mode = 2
+
+[node name="BadgeRow" type="HBoxContainer" parent="Root/HUD/StatsColumn/StashRow/ScoreBadge" unique_id=1614355691]
+layout_mode = 2
+
+[node name="StarIcon" type="TextureRect" parent="Root/HUD/StatsColumn/StashRow/ScoreBadge/BadgeRow" unique_id=1129759159]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+texture = ExtResource("10_4vcm2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScoreLabel" type="Label" parent="Root/HUD/StatsColumn/StashRow/ScoreBadge/BadgeRow" unique_id=207246555]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.98039216, 1)
+text = "0
+"
+script = ExtResource("8_cs65m")
+
+[node name="GameOver" type="CenterContainer" parent="Root" unique_id=1825329239]
+unique_name_in_owner = true
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Root/GameOver" unique_id=760998384]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/GameOver/PanelContainer" unique_id=145645261]
+layout_mode = 2
+
+[node name="GameOverLabel" type="Label" parent="Root/GameOver/PanelContainer/VBoxContainer" unique_id=1732564337]
+unique_name_in_owner = true
+layout_mode = 2
+text = "The bird fainted from hunger!"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="Root/GameOver/PanelContainer/VBoxContainer" unique_id=1944490954]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Restart"
+
+[node name="ToastArea" type="MarginContainer" parent="Root" unique_id=882522874]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 20
+
+[node name="Toast" type="PanelContainer" parent="Root/ToastArea" unique_id=1906342620]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+script = ExtResource("4_prlie")
+
+[node name="ToastLabel" type="Label" parent="Root/ToastArea/Toast" unique_id=479798842]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+text = "Maize eaten! 9 left"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PauseMenu" type="CenterContainer" parent="Root" unique_id=1336654287]
+unique_name_in_owner = true
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_sgvxv")
+
+[node name="PanelContainer" type="PanelContainer" parent="Root/PauseMenu" unique_id=243986269]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/PauseMenu/PanelContainer" unique_id=418299745]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/PauseMenu/PanelContainer/MarginContainer" unique_id=1194454283]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Root/PauseMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=1720678298]
+layout_mode = 2
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Root/PauseMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=1764678807]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Resume"
+
+[node name="RestartButton2" type="Button" parent="Root/PauseMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=1238260112]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Restart"
+
+[node name="QuitButton" type="Button" parent="Root/PauseMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=552287652]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Quit"
+
+[node name="ConfirmDialog" type="ConfirmationDialog" parent="Root/PauseMenu" unique_id=1018414840]
+unique_name_in_owner = true
+title = "Are you sure?"
+
+[node name="RedFlash" type="ColorRect" parent="Root" unique_id=565292902]
+process_mode = 3
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+script = ExtResource("7_qapw1")
+
+[node name="GadgetRow" type="HBoxContainer" parent="Root" unique_id=74517788]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("15_q87e1")
+
+[node name="DecoyButton" type="Button" parent="Root/GadgetRow" unique_id=1785680823]
+custom_minimum_size = Vector2(56, 64)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/icon_normal_color = Color(0.7490196, 0.54901963, 0.3019608, 1)
+text = "z"
+icon = ExtResource("2_cs65m")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="BlowerButton" type="Button" parent="Root/GadgetRow" unique_id=1685499543]
+custom_minimum_size = Vector2(56, 64)
+layout_mode = 2
+focus_mode = 0
+text = "x"
+icon = ExtResource("15_w6do1")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Dim" type="ColorRect" parent="Root" unique_id=1921355290]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="MissionCard" type="PanelContainer" parent="Root" unique_id=445222884]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kww6q")
+script = ExtResource("17_74ci5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/MissionCard" unique_id=1647067311]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/MissionCard/VBoxContainer" unique_id=1604050112]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.98039216, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "FOWL PLAY
+"
+horizontal_alignment = 1
+
+[node name="Story" type="Label" parent="Root/MissionCard/VBoxContainer" unique_id=1549061194]
+layout_mode = 2
+theme_override_constants/line_spacing = 2
+text = "Last spring, the farmer took the birds' seeds
+
+and planted them as his own.
+
+Now he calls YOU the thief."
+horizontal_alignment = 1
+
+[node name="Question" type="Label" parent="Root/MissionCard/VBoxContainer" unique_id=2141757053]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.77254903, 0.25882354, 1)
+theme_override_constants/line_spacing = 2
+text = "
+But who is the real thief?
+"
+horizontal_alignment = 1
+
+[node name="Mission" type="Label" parent="Root/MissionCard/VBoxContainer" unique_id=1158601940]
+layout_mode = 2
+theme_override_constants/line_spacing = 2
+text = "
+Bring 30 vegetables home to your nest,
+
+or follow his rules and starve.
+"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Root/MissionCard/VBoxContainer" unique_id=2042892129]
+layout_mode = 2
+
+[node name="Controls" type="Label" parent="Root/MissionCard/VBoxContainer" unique_id=404130257]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.6901961, 0.65882355, 1)
+theme_override_constants/line_spacing = 2
+theme_override_font_sizes/font_size = 18
+text = "Arrow keys: ←↑↓→: Fly     Z: Decoy     X: Leaf blower
+"
+horizontal_alignment = 1
+
+[node name="StartHint" type="Label" parent="Root/MissionCard/VBoxContainer" unique_id=1928719852]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54901963, 0.8509804, 1, 1)
+theme_override_constants/line_spacing = 2
+text = "Press SPACE to start"
+horizontal_alignment = 1
+
+[connection signal="timeout" from="Root/HUD/StatsColumn/HealthRow/HealthBar/Hunger Timer" to="Root/HUD/StatsColumn/HealthRow/HealthBar" method="_on_hunger_timer_timeout"]
+[connection signal="pressed" from="Root/GameOver/PanelContainer/VBoxContainer/RestartButton" to="Root/HUD/StatsColumn/HealthRow/HealthBar" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="Root/GadgetRow/DecoyButton" to="Root/GadgetRow" method="_on_decoy_button_pressed"]
+[connection signal="pressed" from="Root/GadgetRow/BlowerButton" to="Root/GadgetRow" method="_on_blower_button_pressed"]
