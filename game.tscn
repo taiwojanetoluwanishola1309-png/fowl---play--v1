@@ -5,19 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://3lvd2nlm8oso" path="res://player.tscn" id="2_feb5d"]
 [ext_resource type="PackedScene" uid="uid://nwnwtph3y8vf" path="res://on_the_road.tscn" id="3_feb5d"]
 [ext_resource type="Texture2D" uid="uid://duscmqlppge83" path="res://fence.png" id="3_iotsf"]
-[ext_resource type="Script" uid="uid://3l0eiirq67yu" path="res://nest.gd" id="3_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://b3qms23ytlvjj" path="res://trees.tscn" id="4_7jktm"]
-[ext_resource type="Texture2D" uid="uid://rwji6a7u6fb2" path="res://player_animations.png" id="5_7jktm"]
-[ext_resource type="AudioStream" uid="uid://eg5hi5qqpn5j" path="res://Scene/audio/win.wav" id="6_rvswv"]
-[ext_resource type="PackedScene" uid="uid://1uy3o47fumyu" path="res://seeds.tscn" id="6_ryrav"]
-[ext_resource type="AudioStream" uid="uid://dd821x3ed1fq" path="res://Scene/audio/greed.wav" id="7_boyg6"]
-[ext_resource type="PackedScene" uid="uid://cylah8wdw08bf" path="res://uiassignment .tscn" id="7_eow3j"]
-[ext_resource type="Script" uid="uid://b8q8ongby048f" path="res://farmer.gd" id="7_j5wjh"]
-[ext_resource type="Texture2D" uid="uid://chu5srue3sni1" path="res://nest.png" id="10_hve3p"]
-[ext_resource type="AudioStream" uid="uid://b8xdaivslvha4" path="res://Scene/audio/spot.wav" id="13_7sc4i"]
+[ext_resource type="PackedScene" uid="uid://c6uceuvp6n3gy" path="res://nest.tscn" id="4_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://1uy3o47fumyu" path="res://vegetable.tscn" id="6_ryrav"]
+[ext_resource type="PackedScene" uid="uid://cylah8wdw08bf" path="res://hud.tscn" id="7_eow3j"]
+[ext_resource type="PackedScene" uid="uid://b31lc0v6adsgi" path="res://farmer.tscn" id="10_iotsf"]
 [ext_resource type="NavigationPolygon" uid="uid://c03wxou3lbcc7" path="res://farm_nav.tres" id="13_lc2xo"]
-[ext_resource type="AudioStream" uid="uid://dr2a2ehvqkmgb" path="res://Scene/audio/caught.wav" id="14_80cx4"]
-[ext_resource type="AudioStream" uid="uid://cibfynp7qnrok" path="res://Scene/audio/siren.wav" id="15_80cx4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7jktm"]
 texture = ExtResource("1_fc0e3")
@@ -77,75 +70,11 @@ texture = ExtResource("1_fc0e3")
 [sub_resource type="TileSet" id="TileSet_8el28"]
 sources/0 = SubResource("TileSetAtlasSource_7jktm")
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_8el28"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fc0e3"]
 size = Vector2(64.5, 609)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_of86f"]
 size = Vector2(882, 55)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ryrav"]
-atlas = ExtResource("5_7jktm")
-region = Rect2(240, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_eow3j"]
-atlas = ExtResource("5_7jktm")
-region = Rect2(672, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j5wjh"]
-atlas = ExtResource("5_7jktm")
-region = Rect2(624, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vef74"]
-atlas = ExtResource("5_7jktm")
-region = Rect2(720, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7jktm"]
-atlas = ExtResource("5_7jktm")
-region = Rect2(624, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hve3p"]
-atlas = ExtResource("5_7jktm")
-region = Rect2(720, 0, 48, 48)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_8el28"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ryrav")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_eow3j")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j5wjh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vef74")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7jktm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hve3p")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 2.0
-}]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8el28"]
-size = Vector2(10, 6)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_udolg"]
-size = Vector2(28, 36)
-
-[sub_resource type="LabelSettings" id="LabelSettings_j5wjh"]
-font_size = 40
-font_color = Color(1, 1, 0.015686275, 1)
-outline_size = 8
-outline_color = Color(0, 0, 0, 1)
 
 [node name="Game" type="Node2D" unique_id=192714152]
 script = ExtResource("1_vef74")
@@ -187,24 +116,8 @@ texture = ExtResource("3_iotsf")
 region_enabled = true
 region_rect = Rect2(0, 0, 496, 16)
 
-[node name="Nest" type="Area2D" parent="." unique_id=378827291]
+[node name="Nest" parent="." unique_id=158684620 instance=ExtResource("4_mfdv2")]
 position = Vector2(-150, 110)
-script = ExtResource("3_mfdv2")
-
-[node name="Sprite2D" type="Sprite2D" parent="Nest" unique_id=421818455]
-scale = Vector2(2, 2)
-texture = ExtResource("10_hve3p")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Nest" unique_id=1854417238]
-shape = SubResource("CircleShape2D_8el28")
-
-[node name="WinSound" type="AudioStreamPlayer" parent="Nest" unique_id=1860768989]
-process_mode = 3
-stream = ExtResource("6_rvswv")
-
-[node name="GreedSound" type="AudioStreamPlayer" parent="Nest" unique_id=1105512477]
-process_mode = 3
-stream = ExtResource("7_boyg6")
 
 [node name="player" parent="." unique_id=1270623374 instance=ExtResource("2_feb5d")]
 position = Vector2(-150, 110)
@@ -359,53 +272,8 @@ position = Vector2(240, 170)
 
 [node name="HUD" parent="." unique_id=1994054833 instance=ExtResource("7_eow3j")]
 
-[node name="Farmer" type="CharacterBody2D" parent="." unique_id=485167053]
+[node name="Farmer" parent="." unique_id=1745968828 instance=ExtResource("10_iotsf")]
 position = Vector2(156, 230)
-motion_mode = 1
-script = ExtResource("7_j5wjh")
-
-[node name="FarmerSprite" type="AnimatedSprite2D" parent="Farmer" unique_id=2067437590]
-texture_filter = 1
-scale = Vector2(3, 3)
-sprite_frames = SubResource("SpriteFrames_8el28")
-autoplay = "default"
-frame_progress = 0.1220212
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Farmer" unique_id=1680859632]
-position = Vector2(0, 18)
-shape = SubResource("RectangleShape2D_8el28")
-
-[node name="CatchArea" type="Area2D" parent="Farmer" unique_id=361598252]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Farmer/CatchArea" unique_id=2068533896]
-position = Vector2(0, 6)
-shape = SubResource("RectangleShape2D_udolg")
-
-[node name="Alert" type="Label" parent="Farmer" unique_id=41929203]
-visible = false
-offset_left = -10.0
-offset_top = -80.0
-offset_right = 30.0
-offset_bottom = -25.0
-text = "!"
-label_settings = SubResource("LabelSettings_j5wjh")
-horizontal_alignment = 1
-
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Farmer" unique_id=1512077885]
-path_desired_distance = 4.0
-target_desired_distance = 4.0
-
-[node name="Sight" type="RayCast2D" parent="Farmer" unique_id=250646309]
-
-[node name="SpotSound" type="AudioStreamPlayer" parent="Farmer" unique_id=642099563]
-stream = ExtResource("13_7sc4i")
-
-[node name="CaughtSound" type="AudioStreamPlayer" parent="Farmer" unique_id=2140269901]
-process_mode = 3
-stream = ExtResource("14_80cx4")
-
-[node name="SirenSound" type="AudioStreamPlayer" parent="Farmer" unique_id=680393954]
-stream = ExtResource("15_80cx4")
 
 [node name="Waypoints" type="Node2D" parent="." unique_id=1368546493]
 
@@ -423,7 +291,3 @@ position = Vector2(150, 320)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=734084320]
 navigation_polygon = ExtResource("13_lc2xo")
-
-[connection signal="body_entered" from="Nest" to="Nest" method="_on_body_entered"]
-[connection signal="body_exited" from="Nest" to="Nest" method="_on_body_exited"]
-[connection signal="body_entered" from="Farmer/CatchArea" to="Farmer" method="_on_catch_area_body_entered"]
