@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c6uceuvp6n3gy"]
+
+[ext_resource type="Script" uid="uid://3l0eiirq67yu" path="res://nest.gd" id="1_ffudn"]
+[ext_resource type="Texture2D" uid="uid://chu5srue3sni1" path="res://nest.png" id="2_2dcr5"]
+[ext_resource type="AudioStream" uid="uid://eg5hi5qqpn5j" path="res://Scene/audio/win.wav" id="3_t2lwp"]
+[ext_resource type="AudioStream" uid="uid://dd821x3ed1fq" path="res://Scene/audio/greed.wav" id="4_03ioh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8el28"]
+
+[node name="Nest" type="Area2D" unique_id=158684620]
+script = ExtResource("1_ffudn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2136014122]
+scale = Vector2(2, 2)
+texture = ExtResource("2_2dcr5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1584628244]
+shape = SubResource("CircleShape2D_8el28")
+
+[node name="WinSound" type="AudioStreamPlayer" parent="." unique_id=1206518867]
+process_mode = 3
+stream = ExtResource("3_t2lwp")
+
+[node name="GreedSound" type="AudioStreamPlayer" parent="." unique_id=1171645542]
+process_mode = 3
+stream = ExtResource("4_03ioh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

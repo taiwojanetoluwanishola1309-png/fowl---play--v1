@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://b31lc0v6adsgi"]
+
+[ext_resource type="Script" uid="uid://b8q8ongby048f" path="res://farmer.gd" id="1_ysk5m"]
+[ext_resource type="Texture2D" uid="uid://rwji6a7u6fb2" path="res://player_animations.png" id="2_1n1wv"]
+[ext_resource type="AudioStream" uid="uid://b8xdaivslvha4" path="res://Scene/audio/spot.wav" id="3_0tasj"]
+[ext_resource type="AudioStream" uid="uid://dr2a2ehvqkmgb" path="res://Scene/audio/caught.wav" id="4_rpkfg"]
+[ext_resource type="AudioStream" uid="uid://cibfynp7qnrok" path="res://Scene/audio/siren.wav" id="5_37tye"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryrav"]
+atlas = ExtResource("2_1n1wv")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eow3j"]
+atlas = ExtResource("2_1n1wv")
+region = Rect2(672, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5wjh"]
+atlas = ExtResource("2_1n1wv")
+region = Rect2(624, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vef74"]
+atlas = ExtResource("2_1n1wv")
+region = Rect2(720, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jktm"]
+atlas = ExtResource("2_1n1wv")
+region = Rect2(624, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hve3p"]
+atlas = ExtResource("2_1n1wv")
+region = Rect2(720, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8el28"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ryrav")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eow3j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5wjh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vef74")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jktm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hve3p")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8el28"]
+size = Vector2(10, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_udolg"]
+size = Vector2(28, 36)
+
+[sub_resource type="LabelSettings" id="LabelSettings_j5wjh"]
+font_size = 40
+font_color = Color(1, 1, 0.015686275, 1)
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Farmer" type="CharacterBody2D" unique_id=1745968828]
+motion_mode = 1
+script = ExtResource("1_ysk5m")
+
+[node name="FarmerSprite" type="AnimatedSprite2D" parent="." unique_id=2086356871]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_8el28")
+autoplay = "default"
+frame_progress = 0.1220212
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1577137566]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_8el28")
+
+[node name="CatchArea" type="Area2D" parent="." unique_id=1968335326]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CatchArea" unique_id=180818121]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_udolg")
+
+[node name="Alert" type="Label" parent="." unique_id=1011791822]
+visible = false
+offset_left = -10.0
+offset_top = -80.0
+offset_right = 30.0
+offset_bottom = -25.0
+text = "!"
+label_settings = SubResource("LabelSettings_j5wjh")
+horizontal_alignment = 1
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=434851087]
+path_desired_distance = 4.0
+target_desired_distance = 4.0
+
+[node name="Sight" type="RayCast2D" parent="." unique_id=806628382]
+
+[node name="SpotSound" type="AudioStreamPlayer" parent="." unique_id=480700522]
+stream = ExtResource("3_0tasj")
+
+[node name="CaughtSound" type="AudioStreamPlayer" parent="." unique_id=2034354335]
+process_mode = 3
+stream = ExtResource("4_rpkfg")
+
+[node name="SirenSound" type="AudioStreamPlayer" parent="." unique_id=112083256]
+stream = ExtResource("5_37tye")
+
+[connection signal="body_entered" from="CatchArea" to="." method="_on_catch_area_body_entered"]
