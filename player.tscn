@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://3lvd2nlm8oso"]
 
 [ext_resource type="Texture2D" uid="uid://6wpukhfj64d3" path="res://bird_bluetit_v2.png" id="2_i3pqv"]
-[ext_resource type="Script" uid="uid://bg4ubq4mx6kg5" path="res://bird_angry.gd" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://bg4ubq4mx6kg5" path="res://bird.gd" id="2_onrkg"]
 [ext_resource type="AudioStream" uid="uid://dm8rf57eipw5e" path="res://Scene/audio/eat.wav" id="3_i3pqv"]
 [ext_resource type="AudioStream" uid="uid://dhg25piuhshag" path="res://Scene/audio/fence.wav" id="4_hqtel"]
 
